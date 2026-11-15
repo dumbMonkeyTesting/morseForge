@@ -1,0 +1,64 @@
+---
+import { COIN_CA, COIN_URL } from '../config/site'
+import { siteNav } from './ui/siteNav'
+import { useTranslations } from '../i18n/server'
+
+/**
+ * Four equal columns across the footer: Learn, Practise, Send, Look up.
+ * The groups are the same ones the header menu uses. Under them, a plate:
+ * the contract address on the left, the three promises on the right.
+ */
+
+const t = useTranslations(Astro)
+const { groups: NAV_GROUPS } = siteNav(t)
+
+/** First four and last four, joined by three dots: "0000...pump". */
+const coinShort = `${COIN_CA.slice(0, 4)}...${COIN_CA.slice(-4)}`
+---
+
+<footer class="mt-24 border-t border-line bg-panel/60">
+  <nav
+    aria-label={t('footer.allPages')}
+    class="mx-auto grid w-full max-w-7xl grid-cols-4 gap-x-10 px-5 py-14 sm:px-6"
+  >
+    {
+      NAV_GROUPS.map((group) => (
+        <div>
+          <p class="mf-engraved text-brass">{group.title}</p>
+          <ul class="mt-2">
+            {group.links.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class="inline-flex min-h-8 items-center text-[15px] text-ink hover:text-signal pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+  <div class="border-t border-line">
+    <div
+      class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3.5 sm:px-6"
+    >
+      <p class="mf-engraved text-signal">
+        CA:{' '}
+        <a
+          href={COIN_URL}
+          rel="noopener noreferrer"
+          target="_blank"
+          aria-label={COIN_CA}
+          class="normal-case no-underline"
+        >
+          <span class="sm:hidden">{coinShort}</span>
+          <span class="hidden sm:inline">{COIN_CA}</span>
+        </a>
+      </p>
+      <p class="mf-engraved">{t('footer.promises')}</p>
+    </div>
+  </div>
+</footer>

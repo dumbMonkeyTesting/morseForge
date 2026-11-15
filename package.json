@@ -1,0 +1,62 @@
+{
+  "name": "morseforge",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Learn Morse. Build the Signal. A free, gamified Morse code trainer with a real CW audio engine, keyboard straight key, and a Signal Tree that lights up as you master each character.",
+  "homepage": "https://morse.iamcanturk.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamcanturk/morseforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iamcanturk/morseforge/issues"
+  },
+  "author": {
+    "name": "Can Türk",
+    "url": "https://iamcanturk.dev"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npm run format:check && npm run typecheck && npm run check:reachable && npm run test",
+    "deploy": "bash scripts/deploy.sh",
+    "format": "prettier --write \"src/**/*.{ts,tsx,astro,css}\" \"*.{json,mjs,ts}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,astro,css}\" \"*.{json,mjs,ts}\"",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "check:build": "bash scripts/check-build.sh",
+    "verify:all": "npm run verify && npm run build && npm run check:build",
+    "check:reachable": "node scripts/check-reachable.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "demo": "bash scripts/make-demo.sh",
+    "brand": "node scripts/make-brand.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^6.0.4",
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "sharp": "0.35.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  }
+}

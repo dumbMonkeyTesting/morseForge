@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageShell from '../components/PageShell.astro'
+import Faq from '../components/Faq.astro'
+import { DailyScreen } from '../components/Daily/DailyScreen'
+import { breadcrumbTrail, getPage } from '../config/pages'
+import { faqFor } from '../data/faq'
+import { breadcrumbs, webPage } from '../seo/schema'
+import '../styles/pkg-f.css'
+
+const page = getPage('/daily/')
+const trail = breadcrumbTrail(page.path)
+const faq = faqFor(page.path)
+
+const schema = [
+  webPage({ path: page.path, name: page.h1, description: page.description }),
+  breadcrumbs(trail),
+]
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path} schema={schema}>
+  <PageShell
+    width="tool"
+    trail={trail}
+    h1={page.h1}
+    intro={page.intro}
+    instrumentFirst
+    instrumentClass="max-w-4xl"
+  >
+    <DailyScreen client:load />
+
+    {faq.length > 0 && <Faq slot="more" items={faq} />}
+  </PageShell>
+</BaseLayout>
