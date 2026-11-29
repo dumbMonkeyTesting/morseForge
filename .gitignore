@@ -39,3 +39,7 @@ playwright-report/
 
 # Editor tooling, not part of the project.
 .claude/
+
+# Local SSH keys for the droplet. Never commit the private key.
+morseforgeSSH
+morseforgeSSH.pub
