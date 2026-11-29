@@ -9,14 +9,13 @@
  */
 
 /**
- * Mint address printed in the footer after "CA:".
+ * Contract address printed in the footer after "CA:".
  *
- * The pump.fun page is this same string after `/coin/`. Replace the
- * placeholder once the coin is live and both the label and the link follow.
+ * The Montra page is this same string after `/token/`.
  */
-export const COIN_CA = '000000000000000000000000000000000000000pump'
+export const COIN_CA = '0x00000000000000000000000000000000000000000'
 
-export const COIN_URL = `https://pump.fun/coin/${COIN_CA}`
+export const COIN_URL = `https://montramarkets.xyz/token/${COIN_CA}`
 
 export const SITE = {
   name: 'MorseForge',
